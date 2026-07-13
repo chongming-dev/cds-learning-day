@@ -18,3 +18,11 @@ it("renders a row with severity and overdue cue, and fires onSelect on row click
   fireEvent.click(screen.getByText("CVE-2024-1000"));
   expect(selected).toBe("CVE-2024-1000");
 });
+
+it("does not call onSort when clicking a non-sortable header", () => {
+  let sorted = "";
+  render(<CveTable rows={rows} onSelect={() => {}} sort="id" onSort={(c) => (sorted = c)}
+                   page={1} total={1} pageSize={25} onPage={() => {}} />);
+  fireEvent.click(screen.getByText("owner"));
+  expect(sorted).toBe("");
+});
