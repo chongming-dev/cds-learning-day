@@ -15,7 +15,10 @@ def severity_from_cvss(score: float) -> str:
 
 
 def sla_window_days(severity: str) -> int:
-    return _WINDOWS[severity]
+    try:
+        return _WINDOWS[severity]
+    except KeyError:
+        raise ValueError(f"Unknown severity {severity!r}; expected one of {list(_WINDOWS)}")
 
 
 def sla_due_date(published_date: date, severity: str) -> date:
