@@ -1,6 +1,8 @@
 from datetime import date, datetime
 from fastapi import FastAPI, Depends, HTTPException, Query
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlmodel import Session
 import app.db as db
@@ -23,6 +25,15 @@ def create_app(engine=None) -> FastAPI:
     _engine = engine  # captured by the closure below
 
     app = FastAPI(title="CVE Management")
+
+    @app.exception_handler(RequestValidationError)
+    async def _query_param_error(request, exc):
+        has_query = any(e["loc"][0] == "query" for e in exc.errors())
+        return JSONResponse(
+            status_code=400 if has_query else 422,
+            content={"detail": exc.errors()},
+        )
+
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["*"],
@@ -74,7 +85,7 @@ def create_app(engine=None) -> FastAPI:
             try:
                 validate_transition(tr.status, body.status, body.false_positive_reason)
             except TransitionError as e:
-                raise HTTPException(status_code=422, detail=e.message)
+                raise HTTPException(status_code=422, detail=str(e))
             tr.status = body.status
         if body.owner is not None:
             tr.owner = body.owner

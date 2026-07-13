@@ -58,3 +58,9 @@ def test_false_positive_requires_reason():
 def test_summary_endpoint():
     r = _client().get("/api/summary")
     assert r.status_code == 200 and r.json()["total"] == 50
+
+
+def test_bad_query_param_returns_400():
+    c = _client()
+    r = c.get("/api/cves?page=abc")
+    assert r.status_code == 400
