@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { CveDetail, Status } from "../api/types";
 
 interface Props {
@@ -9,6 +9,7 @@ interface Props {
 export function TriagePanel({ detail, onAction, error }: Props) {
   const [fp, setFp] = useState(false);
   const [reason, setReason] = useState("");
+  useEffect(() => { setFp(false); setReason(""); }, [detail.status]);
   return (
     <div className="triage-panel">
       <div>Status: <strong>{detail.status}</strong></div>
@@ -27,9 +28,10 @@ export function TriagePanel({ detail, onAction, error }: Props) {
           <textarea placeholder="Reason (required)" value={reason}
                     onChange={(e) => setReason(e.target.value)} />
           <button disabled={!reason.trim()}
-                  onClick={() => onAction({ status: "False Positive", false_positive_reason: reason })}>
+                  onClick={() => onAction({ status: "False Positive", false_positive_reason: reason.trim() })}>
             Confirm False Positive
           </button>
+          <button onClick={() => { setFp(false); setReason(""); }}>Cancel</button>
         </div>
       )}
     </div>

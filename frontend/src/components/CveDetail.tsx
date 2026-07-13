@@ -1,12 +1,13 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { getCve, updateTriage, ApiError } from "../api/client";
+import type { Status } from "../api/types";
 import { TriagePanel } from "./TriagePanel";
 
 export function CveDetail({ id, onClose }: { id: string; onClose: () => void }) {
   const qc = useQueryClient();
   const { data, isLoading, error } = useQuery({ queryKey: ["cve", id], queryFn: () => getCve(id) });
   const mut = useMutation({
-    mutationFn: (body: object) => updateTriage(id, body),
+    mutationFn: (body: { status?: Status; false_positive_reason?: string }) => updateTriage(id, body),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["cve", id] });
       qc.invalidateQueries({ queryKey: ["cves"] });

@@ -25,3 +25,11 @@ it("requires a reason before submitting False Positive", () => {
   fireEvent.click(submit);
   expect(called).toBe(true);
 });
+
+it("cancel dismisses the false positive form", () => {
+  render(<TriagePanel detail={base} onAction={() => {}} error={null} />);
+  fireEvent.click(screen.getByRole("button", { name: "False Positive" }));
+  expect(screen.getByPlaceholderText(/reason/i)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: /cancel/i }));
+  expect(screen.queryByPlaceholderText(/reason/i)).toBeNull();
+});
