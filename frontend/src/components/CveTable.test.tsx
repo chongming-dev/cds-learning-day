@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { CveTable } from "./CveTable";
 import type { CveRow } from "../api/types";
 
@@ -8,10 +8,13 @@ const rows: CveRow[] = [{
   status: "New", owner: null,
 }];
 
-it("renders a row with severity and overdue cue", () => {
-  render(<CveTable rows={rows} onSelect={() => {}} sort="id" onSort={() => {}}
+it("renders a row with severity and overdue cue, and fires onSelect on row click", () => {
+  let selected = "";
+  render(<CveTable rows={rows} onSelect={(id) => (selected = id)} sort="id" onSort={() => {}}
                    page={1} total={1} pageSize={25} onPage={() => {}} />);
   expect(screen.getByText("CVE-2024-1000")).toBeInTheDocument();
   expect(screen.getByText("Critical")).toBeInTheDocument();
   expect(screen.getByText("Overdue")).toBeInTheDocument();
+  fireEvent.click(screen.getByText("CVE-2024-1000"));
+  expect(selected).toBe("CVE-2024-1000");
 });

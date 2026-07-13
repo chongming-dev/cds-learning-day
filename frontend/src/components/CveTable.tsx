@@ -6,14 +6,16 @@ interface Props {
   sort: string; onSort: (col: string) => void;
   page: number; total: number; pageSize: number; onPage: (p: number) => void;
 }
-export function CveTable({ rows, onSelect, onSort, page, total, pageSize, onPage }: Props) {
+export function CveTable({ rows, onSelect, sort, onSort, page, total, pageSize, onPage }: Props) {
   const pages = Math.max(1, Math.ceil(total / pageSize));
   return (
     <div>
       <table className="cve-table">
         <thead><tr>
           {["id", "severity", "cvss_score", "status", "owner", "sla_due_date", "published_date"].map((c) => (
-            <th key={c} onClick={() => onSort(c)}>{c}</th>
+            <th key={c} onClick={() => onSort(c)} aria-sort={c === sort ? "ascending" : undefined}>
+              {c}{c === sort ? " ▲" : ""}
+            </th>
           ))}
         </tr></thead>
         <tbody>
