@@ -1,14 +1,17 @@
 from sqlmodel import SQLModel, Session, create_engine
 import app.models  # noqa: F401  ensure tables register
 
-_engine = None
+_engines = {}
 
 
 def get_engine(url: str = "sqlite:///cve.db"):
-    global _engine
-    if _engine is None:
-        _engine = create_engine(url, connect_args={"check_same_thread": False})
-    return _engine
+    if url not in _engines:
+        _engines[url] = create_engine(url, connect_args={"check_same_thread": False})
+    return _engines[url]
+
+
+def reset_engines():
+    _engines.clear()
 
 
 def init_db(engine):

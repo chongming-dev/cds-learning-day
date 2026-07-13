@@ -33,7 +33,7 @@ def generate_cves(n: int, seed: int = 42) -> list[Cve]:
 
 def load(engine, n: int = 2000):
     with Session(engine) as s:
-        for cve in generate_cves(n):
+        for cve in generate_cves(n, seed=42):
             s.add(cve)
             s.add(Triage(cve_id=cve.id, status="New"))
         s.commit()
