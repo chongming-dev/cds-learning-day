@@ -1,2 +1,4 @@
 .superpowers/
 backend/cve.db
+.DS_Store
+.claude/

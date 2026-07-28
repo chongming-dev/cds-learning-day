@@ -4,7 +4,15 @@
       "Bash(git add *)",
       "Bash(git commit -q -m 'Add CVE management app design spec *)",
       "Bash(git commit -q -m 'Reconcile spec with published-date SLA model *)",
-      "Bash(git commit -q -m 'Add CVE management implementation plan *)"
+      "Bash(git commit -q -m 'Add CVE management implementation plan *)",
+      "Bash(echo \"BASE=$\\(git rev-parse HEAD\\)\"; cat /Users/cmheng/.claude/plugins/cache/claude-plugins-official/superpowers/6.1.1/skills/subagent-driven-development/implementer-prompt.md)",
+      "Read(//Users/cmheng/.claude/plugins/cache/claude-plugins-official/superpowers/6.1.1/skills/subagent-driven-development/**)",
+      "Bash(git -C /Users/cmheng/Code/learn/cds-learning-day branch)",
+      "Bash(python3 -m venv .venv)",
+      "Bash(.venv/bin/pip install *)",
+      "Bash(.venv/bin/pytest tests/test_severity.py -v)",
+      "Bash(git commit *)",
+      "Bash(cat /Users/cmheng/.claude/plugins/cache/claude-plugins-official/superpowers/6.1.1/skills/subagent-driven-development/task-reviewer-prompt.md)"
     ]
   }
 }
